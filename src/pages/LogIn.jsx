@@ -1,10 +1,14 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
+import { IoEye, IoEyeOff } from 'react-icons/io5';
 
 const LogIn = () => {
-  const { googleSignUp } = useContext(AuthContext);
+  const { googleSignUp, logInUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const [showPassword, setShowPassword] = useState(false);
 
   // google signIn
   const handleGoogleSignUp = () => {
@@ -14,6 +18,25 @@ const LogIn = () => {
       })
       .catch(error => {
         console.log(error?.message);
+      });
+  };
+
+  const handleLogInUser = e => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    // reset
+    setShowPassword(false);
+
+    // login user
+    logInUser(email, password)
+      .then(result => {
+        console.log(result.user);
+        navigate('/');
+      })
+      .catch(error => {
+        console.log(error.message);
       });
   };
   return (
@@ -49,7 +72,7 @@ const LogIn = () => {
           <hr className="w-full text-gray-600" />
         </div>
 
-        <form className="space-y-8">
+        <form onSubmit={handleLogInUser} className="space-y-8">
           <div className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="email" className="block text-sm">
@@ -63,7 +86,7 @@ const LogIn = () => {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <div className="flex justify-between">
                 <label htmlFor="password" className="text-sm">
                   Password
@@ -73,18 +96,28 @@ const LogIn = () => {
                 </Link>
               </div>
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 name="password"
                 placeholder="******"
                 className="w-full px-3 py-2 border rounded-md border-gray-300 bg-gray-50 text-gray-800 focus:border-violet-600"
               />
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPassword(!showPassword);
+                }}
+                className="absolute top-9.5 right-4"
+              >
+                {showPassword ? <IoEyeOff size={20} /> : <IoEye size={20} />}
+              </button>
             </div>
           </div>
+
           <button
             type="submit"
             className="w-full px-8 py-2 font-semibold rounded-md bg-[#D2B48C] text-[#331A15] rancho text-2xl cursor-pointer"
           >
-            Sign in
+            Log In
           </button>
         </form>
       </div>
