@@ -1,5 +1,5 @@
 import React from 'react';
-import { CiFacebook, CiInstagram, CiTwitter } from 'react-icons/ci';
+import { CiFacebook, CiInstagram, CiLinkedin, CiTwitter } from 'react-icons/ci';
 import { Link } from 'react-router';
 
 const Footer = () => {
@@ -28,20 +28,20 @@ const Footer = () => {
           </div>
           <ul className="flex flex-wrap pl-3 space-x-4 sm:space-x-8">
             <li>
-              <Link>
-                <CiInstagram
+              <Link to={'https://www.linkedin.com/in/ibrahim-rifat/'}>
+                <CiLinkedin
                   size={30}
                   className="bg-gray-300 rounded-full p-0.5"
                 />
               </Link>
             </li>
             <li>
-              <Link>
+              <Link to={'https://www.facebook.com/IbrahimRifatOfficial'}>
                 <CiFacebook size={30} className="bg-gray-300 rounded-full" />
               </Link>
             </li>
             <li>
-              <Link>
+              <Link to={'https://x.com/itsIbrahimRifat'}>
                 <CiTwitter size={30} className="bg-gray-300 rounded-full" />
               </Link>
             </li>

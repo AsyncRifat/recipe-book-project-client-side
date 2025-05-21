@@ -1,8 +1,39 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
+import { IoEye, IoEyeOff } from 'react-icons/io5';
 import { Link } from 'react-router';
 
 const Register = () => {
+  const [errorMessage, setErrorMessage] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleRegister = e => {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+    const { email, password, terms, ...restFormData } = Object.fromEntries(
+      formData.entries()
+    );
+
+    // reset
+    setErrorMessage('');
+    setShowPassword(false);
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    if (passwordRegex.test(password) === false) {
+      setErrorMessage(
+        'Password must be at least 6 characters long and include both uppercase and lowercase letters.'
+      );
+      return;
+    }
+
+    if (!terms) {
+      setErrorMessage('please fill up our conditions');
+      return;
+    }
+    console.log(email, password, terms, restFormData);
+  };
   return (
     <>
       <div className="mx-auto max-w-md p-4 rounded-md shadow sm:p-8 bg-gray-50 text-gray-800 raleway mt-5 md:mt-20">
@@ -34,7 +65,7 @@ const Register = () => {
           <hr className="w-full text-gray-600" />
         </div>
 
-        <form className="space-y-8">
+        <form onSubmit={handleRegister} className="space-y-8">
           <div className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="email" className="block text-sm">
@@ -72,21 +103,37 @@ const Register = () => {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 relative">
               <label htmlFor="password" className="text-sm">
                 Password
               </label>
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 name="password"
-                placeholder="******"
+                placeholder="Enter Password"
                 className="w-full px-3 py-2 border rounded-md border-gray-300 bg-gray-50 text-gray-800 focus:border-violet-600"
               />
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPassword(!showPassword);
+                }}
+                className="absolute top-9 right-8"
+              >
+                {showPassword ? <IoEyeOff size={20} /> : <IoEye size={20} />}
+              </button>
             </div>
+
+            {errorMessage && <p className="text-red-500">{errorMessage}</p>}
           </div>
+
+          <label className="label">
+            <input type="checkbox" name="terms" className="checkbox" />
+            Terms and Conditions
+          </label>
           <button
             type="submit"
-            className="w-full px-8 py-2 font-semibold rounded-md bg-[#D2B48C] text-[#331A15] rancho text-2xl"
+            className="w-full px-8 py-2 font-semibold rounded-md bg-green-400 text-[#331A15] rancho text-2xl"
           >
             Sign Up
           </button>
