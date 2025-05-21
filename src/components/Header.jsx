@@ -1,0 +1,63 @@
+import React from 'react';
+import { BsFillMenuButtonWideFill } from 'react-icons/bs';
+import { Link, NavLink } from 'react-router';
+
+const Header = () => {
+  return (
+    <>
+      <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar-start">
+          <div className="dropdown">
+            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+              <BsFillMenuButtonWideFill size={20} />
+            </div>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-1 shadow"
+            >
+              <li>
+                <NavLink to="/">Home</NavLink>
+              </li>
+              <li>
+                <NavLink to="/all-recipe">All Recipe</NavLink>
+              </li>
+              <li>
+                <NavLink to="/add-recipe">Add Recipe</NavLink>
+              </li>
+              <li>
+                <NavLink to="/my-recipe">My Recipe</NavLink>
+              </li>
+            </ul>
+          </div>
+          <Link className="btn btn-ghost text-xl">RECIPE</Link>
+        </div>
+        <div className="navbar-center hidden lg:flex ">
+          <ul className="menu menu-horizontal px-1 gap-1 ">
+            <li>
+              <NavLink to="/">Home</NavLink>
+            </li>
+            <li>
+              <NavLink to="/all-recipe">All Recipe</NavLink>
+            </li>
+            <li>
+              <NavLink to="/add-recipe">Add Recipe</NavLink>
+            </li>
+            <li>
+              <NavLink to="/my-recipe">My Recipe</NavLink>
+            </li>
+          </ul>
+        </div>
+        <div className="navbar-end gap-4 md:mr-2">
+          <button className="px-4 py-1.5 bg-amber-400 rounded-md">
+            Log In
+          </button>
+          <button className="px-4 py-1.5 bg-green-400 rounded-md">
+            Register
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Header;

@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+a.active {
+  color: black;
+  background-color: gray;
+}
