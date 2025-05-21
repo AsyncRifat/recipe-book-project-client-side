@@ -1,18 +1,28 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { BsFillMenuButtonWideFill } from 'react-icons/bs';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
+import Swal from 'sweetalert2';
 
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [showDetails, setShowDetails] = useState(false);
 
   // logOut
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        alert('Log out successful');
+        // alert('Log out successful');
         navigate('/authentication/login');
+        Swal.fire({
+          position: 'top-end',
+          icon: 'success',
+          title: 'LogOut Successful',
+          showConfirmButton: false,
+          timer: 1500,
+          width:'300px'
+        });
       })
       .catch(error => {
         console.log(error.message);
@@ -76,15 +86,44 @@ const Header = () => {
           </ul>
         </div>
         <div className="navbar-end gap-4 md:mr-2">
-          {user && <p>{user.displayName}</p>}
-
           {user ? (
-            <button
-              onClick={handleSignOut}
-              className="py-1.5 px-3 bg-red-500 rounded-3xl text-white"
-            >
-              Log out
-            </button>
+            <div className="relative group w-8 h-8 inline-block">
+              <img
+                src={user.photoURL}
+                alt="Profile photo"
+                className="w-8 h-8 rounded-full border border-amber-700 cursor-pointer object-cover"
+                onClick={() => {
+                  setShowDetails(!showDetails);
+                }}
+              />
+
+              {showDetails && (
+                <div className="absolute -right-4 mt-8  bg-gray-100 border border-gray-300 rounded z-20 p-4  flex flex-col items-center space-y-3">
+                  <img
+                    src={user.photoURL}
+                    alt="user photo"
+                    className="w-24 h-24 rounded-full border object-cover"
+                  />
+                  <div className="text-lg">
+                    <p>
+                      <span className="font-semibold">Name:</span>{' '}
+                      {user.displayName}
+                    </p>
+                    <p>
+                      {' '}
+                      <span className="font-semibold">Email: </span>
+                      {user.email}
+                    </p>
+                  </div>
+                  <button
+                    onClick={handleSignOut}
+                    className="py-1.5 px-3 bg-red-500 rounded-3xl text-white"
+                  >
+                    Log out
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <div className="flex items-center gap-4">
               <Link
