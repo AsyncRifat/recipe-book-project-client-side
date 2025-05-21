@@ -2,12 +2,12 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyBbPbYdAb6pDYOmuGv4fXxDPOvKRv1e_9M',
-  authDomain: 'recipe-book-e0224.firebaseapp.com',
-  projectId: 'recipe-book-e0224',
-  storageBucket: 'recipe-book-e0224.firebasestorage.app',
-  messagingSenderId: '815889352240',
-  appId: '1:815889352240:web:eca85cd76eb2c1b263cff5',
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
