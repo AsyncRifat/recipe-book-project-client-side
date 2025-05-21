@@ -8,11 +8,13 @@ import AuthLayout from '../layouts/AuthLayout';
 import LogIn from '../pages/LogIn';
 import Register from '../pages/Register';
 import PrivateRoute from '../providers/PrivateRoute';
+import ErrorPage from '../components/errorPage/ErrorPage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
     Component: RootsLayout,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
