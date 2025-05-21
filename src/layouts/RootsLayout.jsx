@@ -9,7 +9,7 @@ const RootsLayout = () => {
       <div className="md:px-4">
         <Header />
       </div>
-      <div className=" w-11/12 mx-auto">
+      <div className=" w-11/12 mx-auto min-h-[calc(100vh-265px)]">
         <Outlet />
       </div>
       <div className="md:px-4">

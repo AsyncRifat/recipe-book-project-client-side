@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '../components/Header';
 import { Outlet } from 'react-router';
 
-const MyRecipeLayout = () => {
+const AuthLayout = () => {
   return (
     <>
       <div className="md:px-4">
@@ -15,4 +15,4 @@ const MyRecipeLayout = () => {
   );
 };
 
-export default MyRecipeLayout;
+export default AuthLayout;

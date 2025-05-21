@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rancho&display=swap');
+
 @import 'tailwindcss';
 @plugin "daisyui" {
   themes: light --default;
@@ -6,4 +8,11 @@
 a.active {
   color: black;
   background-color: gray;
+}
+
+* {
+  font-family: 'Montserrat', sans-serif;
+}
+.rancho {
+  font-family: 'Rancho', cursive;
 }

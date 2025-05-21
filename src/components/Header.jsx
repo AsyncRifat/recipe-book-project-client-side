@@ -29,9 +29,18 @@ const Header = () => {
               </li>
             </ul>
           </div>
-          <Link className="btn btn-ghost text-xl">RECIPE</Link>
+          <div className=' flex items-center'>
+            <img
+              src={'https://i.ibb.co/DHFCn3S7/logo.png'}
+              alt=""
+              className="w-14 h-14"
+            />
+            <p className="text-2xl text-amber-950 rancho font-semibold">
+              RECIPE
+            </p>
+          </div>
         </div>
-        <div className="navbar-center hidden lg:flex ">
+        <div className="navbar-center hidden lg:flex lg:items-center">
           <ul className="menu menu-horizontal px-1 gap-1 ">
             <li>
               <NavLink to="/">Home</NavLink>
@@ -48,12 +57,12 @@ const Header = () => {
           </ul>
         </div>
         <div className="navbar-end gap-4 md:mr-2">
-          <button className="px-4 py-1.5 bg-amber-400 rounded-md">
+          <Link className="px-4 py-1.5 bg-amber-400 rounded-md" to="/login">
             Log In
-          </button>
-          <button className="px-4 py-1.5 bg-green-400 rounded-md">
+          </Link>
+          <Link className="px-4 py-1.5 bg-green-400 rounded-md" to="/register">
             Register
-          </button>
+          </Link>
         </div>
       </div>
     </>

@@ -4,7 +4,9 @@ import Home from '../pages/Home';
 import AllRecipe from '../pages/AllRecipe';
 import AddRecipe from '../pages/AddRecipe';
 import MyRecipe from '../pages/MyRecipe';
-import MyRecipeLayout from '../layouts/MyRecipeLayout';
+import AuthLayout from '../layouts/AuthLayout';
+import LogIn from '../pages/LogIn';
+import Register from '../pages/Register';
 
 export const router = createBrowserRouter([
   {
@@ -23,15 +25,23 @@ export const router = createBrowserRouter([
         path: 'add-recipe',
         Component: AddRecipe,
       },
+      {
+        path: 'my-recipe',
+        Component: MyRecipe,
+      },
     ],
   },
   {
-    path: 'my-recipe',
-    Component: MyRecipeLayout,
+    path: '/',
+    Component: AuthLayout,
     children: [
       {
-        index: true,
-        Component: MyRecipe,
+        path: 'login',
+        Component: LogIn,
+      },
+      {
+        path: 'register',
+        Component: Register,
       },
     ],
   },
