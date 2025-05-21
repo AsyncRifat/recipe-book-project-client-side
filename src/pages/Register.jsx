@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { IoEye, IoEyeOff } from 'react-icons/io5';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
 import Swal from 'sweetalert2';
 
@@ -10,6 +10,7 @@ const Register = () => {
 
   const [errorMessage, setErrorMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleRegister = e => {
     e.preventDefault();
@@ -50,17 +51,17 @@ const Register = () => {
             Swal.fire({
               position: 'top-end',
               icon: 'success',
-              title: 'Your work has been saved',
+              title: 'Your account has been created',
               showConfirmButton: false,
               timer: 1500,
-              width:'400px'
+              width: '400px',
             });
-
           })
           .catch(error => {
             console.log(error.message);
             setUser(user);
           });
+        navigate('/');
       })
       .catch(error => {
         setErrorMessage(error.message);

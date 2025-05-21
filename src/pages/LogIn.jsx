@@ -1,14 +1,18 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useRef, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
 import { IoEye, IoEyeOff } from 'react-icons/io5';
+import Swal from 'sweetalert2';
 
 const LogIn = () => {
-  const { googleSignUp, logInUser } = useContext(AuthContext);
+  const { googleSignUp, logInUser, forgotPassword } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState(false);
+
+  const emailRef = useRef(null);
 
   // google signIn
   const handleGoogleSignUp = () => {
@@ -37,6 +41,29 @@ const LogIn = () => {
       })
       .catch(error => {
         console.log(error.message);
+      });
+  };
+
+  const handleForgotPassword = () => {
+    const email = emailRef.current.value;
+    // reset
+    setError('');
+
+    forgotPassword(email)
+      .then(() => {
+        Swal.fire({
+          position: 'top-end',
+          icon: 'success',
+          title: 'Email Sent',
+          showConfirmButton: false,
+          timer: 1500,
+          width: '400px',
+          text: 'Check your email for password reset instructions.',
+        });
+      })
+      .catch(error => {
+        const errorMessage = error.message;
+        setError(errorMessage);
       });
   };
   return (
@@ -81,6 +108,7 @@ const LogIn = () => {
               <input
                 type="email"
                 name="email"
+                ref={emailRef}
                 placeholder="Enter Your eMail"
                 className="w-full px-3 py-2 border rounded-md border-gray-300 bg-gray-50 text-gray-800 focus:border-violet-600"
               />
@@ -91,7 +119,10 @@ const LogIn = () => {
                 <label htmlFor="password" className="text-sm">
                   Password
                 </label>
-                <Link className="text-xs hover:underline text-gray-600">
+                <Link
+                  onClick={handleForgotPassword}
+                  className="text-xs hover:underline text-gray-600"
+                >
                   Forgot password?
                 </Link>
               </div>
@@ -112,6 +143,8 @@ const LogIn = () => {
               </button>
             </div>
           </div>
+
+          {error && <p className="text-red-500">{error}</p>}
 
           <button
             type="submit"
