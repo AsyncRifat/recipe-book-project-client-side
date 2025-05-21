@@ -48,7 +48,7 @@ const LogIn = () => {
         <p className="text-sm text-center dark:text-gray-600">
           Don't have account?{' '}
           <Link
-            to="/register"
+            to="/authentication/register"
             className="focus:underline hover:underline text-blue-600"
           >
             Sign up here

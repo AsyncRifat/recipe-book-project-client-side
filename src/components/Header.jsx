@@ -1,17 +1,18 @@
 import React, { useContext } from 'react';
 import { BsFillMenuButtonWideFill } from 'react-icons/bs';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
 
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   // logOut
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
         alert('Log out successful');
-        // navigate('/auth030/login');
+        navigate('/authentication/login');
       })
       .catch(error => {
         console.log(error.message);
@@ -44,7 +45,10 @@ const Header = () => {
               </li>
             </ul>
           </div>
-          <div className=" flex items-center">
+          <div
+            onClick={() => navigate('/')}
+            className=" flex items-center cursor-pointer"
+          >
             <img
               src={'https://i.ibb.co/DHFCn3S7/logo.png'}
               alt=""
@@ -83,12 +87,15 @@ const Header = () => {
             </button>
           ) : (
             <div className="flex items-center gap-4">
-              <Link className="px-4 py-1.5 bg-amber-400 rounded-md" to="/login">
+              <Link
+                className="px-4 py-1.5 bg-amber-400 rounded-md"
+                to="/authentication/login"
+              >
                 Log In
               </Link>
               <Link
                 className="px-4 py-1.5 bg-green-400 rounded-md"
-                to="/register"
+                to="/authentication/register"
               >
                 Register
               </Link>

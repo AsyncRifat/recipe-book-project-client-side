@@ -7,6 +7,7 @@ import MyRecipe from '../pages/MyRecipe';
 import AuthLayout from '../layouts/AuthLayout';
 import LogIn from '../pages/LogIn';
 import Register from '../pages/Register';
+import PrivateRoute from '../providers/PrivateRoute';
 
 export const router = createBrowserRouter([
   {
@@ -23,24 +24,32 @@ export const router = createBrowserRouter([
       },
       {
         path: 'add-recipe',
-        Component: AddRecipe,
+        element: (
+          <PrivateRoute>
+            <AddRecipe />
+          </PrivateRoute>
+        ),
       },
       {
         path: 'my-recipe',
-        Component: MyRecipe,
+        element: (
+          <PrivateRoute>
+            <MyRecipe />
+          </PrivateRoute>
+        ),
       },
     ],
   },
   {
-    path: '/',
+    path: 'authentication',
     Component: AuthLayout,
     children: [
       {
-        path: 'login',
+        path: '/authentication/login',
         Component: LogIn,
       },
       {
-        path: 'register',
+        path: '/authentication/register',
         Component: Register,
       },
     ],
