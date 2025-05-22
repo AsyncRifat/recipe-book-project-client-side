@@ -72,10 +72,10 @@ const Header = () => {
         <div className="navbar-center hidden lg:flex lg:items-center">
           <ul className="menu menu-horizontal px-1 gap-1 ">
             <li>
-              <NavLink to="/">Home</NavLink>
+              <NavLink to="/tt">Home</NavLink>
             </li>
             <li>
-              <NavLink to="/all-recipe">All Recipe</NavLink>
+              <NavLink to="/">All Recipe</NavLink>
             </li>
             <li>
               <NavLink to="/add-recipe">Add Recipe</NavLink>
@@ -127,7 +127,7 @@ const Header = () => {
           ) : (
             <div className="flex items-center gap-4">
               <Link
-                className="px-4 py-1.5 bg-amber-400 rounded-md"
+                className="px-4 py-1.5 bg-white border border-gray-200 rounded-md"
                 to="/authentication/login"
               >
                 Log In

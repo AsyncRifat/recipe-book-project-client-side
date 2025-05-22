@@ -9,6 +9,8 @@ import LogIn from '../pages/LogIn';
 import Register from '../pages/Register';
 import PrivateRoute from '../providers/PrivateRoute';
 import ErrorPage from '../components/errorPage/ErrorPage';
+import Loading from '../components/loading/Loading';
+import RecipeDetails from '../components/RecipeDetails';
 
 export const router = createBrowserRouter([
   {
@@ -18,11 +20,13 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: Home,
+        HydrateFallback: Loading,
+        loader: () => fetch('http://localhost:8800/recipes'),
+        Component: AllRecipe,
       },
       {
-        path: 'all-recipe',
-        Component: AllRecipe,
+        path: 'tt',
+        Component: Home,
       },
       {
         path: 'add-recipe',
@@ -37,6 +41,17 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <MyRecipe />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'recipe/:id',
+        HydrateFallback: Loading,
+        loader: ({ params }) =>
+          fetch(`http://localhost:8800/recipes/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <RecipeDetails />
           </PrivateRoute>
         ),
       },
