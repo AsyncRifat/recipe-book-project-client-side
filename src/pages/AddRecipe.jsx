@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Swal from 'sweetalert2';
 
 const AddRecipe = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -20,10 +21,8 @@ const AddRecipe = () => {
     const formData = new FormData(form);
     const newRecipe = Object.fromEntries(formData.entries());
     newRecipe.category = selectedCategory;
-    console.log(newRecipe);
-    
 
-    //  send coffee data to the db
+    //  send recipe data to the db
     fetch('http://localhost:8800/recipes', {
       method: 'POST',
       headers: {
@@ -33,7 +32,18 @@ const AddRecipe = () => {
     })
       .then(res => res.json())
       .then(data => {
-        console.log('After adding to db:', data);
+        if (data.insertedId) {
+          Swal.fire({
+            position: 'top-end',
+            icon: 'success',
+            title: 'Your Recipe has been saved',
+            showConfirmButton: false,
+            timer: 1500,
+            width: '400px',
+          });
+        }
+        form.reset();
+        // console.log('After adding to db:', data);
       });
   };
 
