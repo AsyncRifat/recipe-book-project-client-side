@@ -1,10 +1,8 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../providers/AuthContext';
-import { Link } from 'react-router';
-import { TbListDetails } from 'react-icons/tb';
-import { BiLike } from 'react-icons/bi';
 import { MdDeleteSweep } from 'react-icons/md';
 import { AiOutlineEdit } from 'react-icons/ai';
+import Swal from 'sweetalert2';
 
 const MyRecipe = () => {
   const { user } = useContext(AuthContext);
@@ -18,6 +16,38 @@ const MyRecipe = () => {
 
   const handleDelete = id => {
     console.log(id);
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!',
+    }).then(result => {
+      console.log(result.isConfirmed);
+      if (result.isConfirmed) {
+        fetch(`http://localhost:8800/recipes/${id}`, {
+          method: 'DELETE',
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.deletedCount) {
+              Swal.fire({
+                title: 'Deleted!',
+                text: 'Your Recipe has been deleted.',
+                icon: 'success',
+              });
+              console.log('after delete', data);
+              const remainingRecipe = myRecipes.filter(
+                recipe => recipe.id !== id
+              );
+              setMyRecipes(remainingRecipe);
+            }
+          });
+      }
+    });
   };
   return (
     <div>
@@ -33,7 +63,7 @@ const MyRecipe = () => {
                 <img
                   src={recipe.photo}
                   alt=""
-                  className="block object-cover object-center w-full rounded-md h-72 dark:bg-gray-500"
+                  className="block object-cover object-center max-w-[350px] rounded-md h-72 dark:bg-gray-500"
                 />
 
                 <div className="lg:w-lg space-y-4">
@@ -61,14 +91,14 @@ const MyRecipe = () => {
                   <div className="mt-3 md:mt-10">
                     <h2 className="text-ls font-medium">Handle Your Recipe</h2>
                     <div className="md:flex space-y-2 md:space-y-0  md:space-x-1 mt-1">
-                      <button className="flex items-center border border-gray-300 rounded-2xl px-2 py-0">
+                      <button
+                        onClick={() => handleDelete(recipe._id)}
+                        className="flex items-center border border-gray-300 rounded-2xl px-2 py-0"
+                      >
                         <MdDeleteSweep size={24} className="text-red-600" />
                         <span className="font-medium">Delete</span>
                       </button>
-                      <button
-                        onClick={() => handleDelete()}
-                        className="flex items-center border border-gray-300 rounded-2xl px-2 py-0"
-                      >
+                      <button className="flex items-center border border-gray-300 rounded-2xl px-2 py-0">
                         <AiOutlineEdit size={20} className="text-green-600" />
                         <span className="font-medium">Update</span>
                       </button>
@@ -77,7 +107,9 @@ const MyRecipe = () => {
                 </div>
               </div>
               <div className="space-y-2 pl-0.5">
-                <h3 className="text-xl font-semibold text-amber-900">{name}</h3>
+                <h3 className="text-xl font-semibold text-amber-900">
+                  {recipe.name}
+                </h3>
                 <div className="mb-3">
                   <h2 className="text-ls font-medium">Ingredients</h2>
                   <p className="leading-snug text-gray-600 text-sm">
