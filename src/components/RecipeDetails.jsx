@@ -1,11 +1,12 @@
 import React, { useContext, useState } from 'react';
 import { BiLike } from 'react-icons/bi';
-import { Link, useLoaderData } from 'react-router';
+import { Link, useLoaderData, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
 
 const RecipeDetails = () => {
   const { user } = useContext(AuthContext);
   const recipeDetails = useLoaderData();
+  const navigate = useNavigate();
   const {
     photo,
     name,
@@ -28,20 +29,20 @@ const RecipeDetails = () => {
       <h1 className="text-center text-3xl font-semibold rancho text-amber-900 mt-5">
         Recipe Details
       </h1>
-      <div className=" max-w-4xl p-4 bg-gray-50 text-gray-800 mx-auto my-3">
+      <div className="w-full md:max-w-2xl lg:max-w-4xl md:p-4 bg-gray-50 text-gray-800 mx-auto my-3">
         <h2 className="text-center font-bold mb-5">
           <span className="bg-gray-300 px-2 py-0 rounded-2xl">{likes}</span>{' '}
           people interested in this recipe
         </h2>
         <div className="space-y-4">
-          <div className="flex gap-x-5 space-y-2">
+          <div className="md:flex md:gap-x-5 md:space-y-2">
             <img
               src={photo}
               alt=""
               className="block object-cover object-center w-full rounded-md h-72 dark:bg-gray-500"
             />
 
-            <div className="w-lg space-y-4">
+            <div className="lg:w-lg space-y-4">
               <div>
                 <h2 className="text-ls font-medium">Cuisine Type</h2>
                 <p className="leading-snug text-gray-600 text-sm">
@@ -92,6 +93,14 @@ const RecipeDetails = () => {
               </p>
             </div>
           </div>
+        </div>
+        <div className="mt-3 text-end">
+          <button
+            className="bg-amber-500 px-4 py-1 rounded-2xl cursor-pointer"
+            onClick={() => navigate('/')}
+          >
+            See All Recipes
+          </button>
         </div>
       </div>
     </>

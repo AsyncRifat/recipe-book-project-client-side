@@ -21,7 +21,7 @@ const Header = () => {
           title: 'LogOut Successful',
           showConfirmButton: false,
           timer: 1500,
-          width:'300px'
+          width: '300px',
         });
       })
       .catch(error => {
@@ -42,10 +42,10 @@ const Header = () => {
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-1 shadow"
             >
               <li>
-                <NavLink to="/">Home</NavLink>
+                <NavLink to="/tt">Home</NavLink>
               </li>
               <li>
-                <NavLink to="/all-recipe">All Recipe</NavLink>
+                <NavLink to="/">All Recipe</NavLink>
               </li>
               <li>
                 <NavLink to="/add-recipe">Add Recipe</NavLink>
