@@ -61,7 +61,7 @@ const Register = () => {
             console.log(error.message);
             setUser(user);
           });
-        navigate('/');
+        navigate('/tt');
       })
       .catch(error => {
         setErrorMessage(error.message);
