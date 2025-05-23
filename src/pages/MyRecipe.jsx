@@ -17,6 +17,8 @@ const MyRecipe = () => {
       .then(data => setMyRecipes(data));
   }, [user?.email]);
 
+  if (myRecipes.length < 1) return <EmptyPage />;
+
   const handleDelete = id => {
     Swal.fire({
       title: 'Are you sure?',
@@ -50,7 +52,7 @@ const MyRecipe = () => {
       }
     });
   };
-  if (myRecipes.length < 1) return <EmptyPage />;
+
   return (
     <div>
       <h1 className="text-3xl font-semibold text-center mt-4 rancho text-amber-700 dark:text-gray-50 ">
