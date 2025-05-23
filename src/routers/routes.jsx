@@ -22,13 +22,17 @@ export const router = createBrowserRouter([
       {
         index: true,
         HydrateFallback: Loading,
-        loader: () => fetch('http://localhost:8800/recipes'),
+        loader: () =>
+          fetch('https://recipe-book-server-steel.vercel.app/recipes'),
         Component: AllRecipe,
       },
       {
         path: 'home',
         HydrateFallback: Loading,
-        loader: () => fetch('http://localhost:8800/recipes?sort=likes&limit=6'),
+        loader: () =>
+          fetch(
+            'https://recipe-book-server-steel.vercel.app/recipes?sort=likes&limit=6'
+          ),
         Component: Home,
       },
       {
@@ -51,7 +55,9 @@ export const router = createBrowserRouter([
         path: 'recipe/:id',
         HydrateFallback: Loading,
         loader: ({ params }) =>
-          fetch(`http://localhost:8800/recipes/${params.id}`),
+          fetch(
+            `https://recipe-book-server-steel.vercel.app/recipes/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             <RecipeDetails />
@@ -62,7 +68,9 @@ export const router = createBrowserRouter([
         path: 'updatedRecipe/:id',
         HydrateFallback: Loading,
         loader: ({ params }) =>
-          fetch(`http://localhost:8800/recipes/${params.id}`),
+          fetch(
+            `https://recipe-book-server-steel.vercel.app/recipes/${params.id}`
+          ),
         element: (
           <PrivateRoute>
             <UpdatedRecipe />

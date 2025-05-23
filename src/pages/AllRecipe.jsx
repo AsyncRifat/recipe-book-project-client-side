@@ -2,12 +2,11 @@ import React, { useEffect, useState } from 'react';
 import RecipeData from '../components/RecipeData';
 
 const AllRecipe = () => {
-
   const [recipes, setRecipes] = useState([]);
   const [filter, setFilter] = useState('All');
 
   useEffect(() => {
-    fetch('http://localhost:8800/recipes')
+    fetch('https://recipe-book-server-steel.vercel.app/recipes')
       .then(res => res.json())
       .then(data => setRecipes(data));
   }, []);

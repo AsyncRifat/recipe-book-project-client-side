@@ -27,7 +27,7 @@ const AddRecipe = () => {
     newRecipe.createdBy = user?.email;
 
     //  send recipe data to the db
-    fetch('http://localhost:8800/recipes', {
+    fetch('https://recipe-book-server-steel.vercel.app/recipes', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

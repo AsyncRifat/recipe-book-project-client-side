@@ -39,7 +39,7 @@ const UpdatedRecipe = () => {
     UpdatedRecipe.likeCount = Number(UpdatedRecipe.likeCount);
 
     // send Updated Coffee data to the db
-    fetch(`http://localhost:8800/recipes/${_id}`, {
+    fetch(`https://recipe-book-server-steel.vercel.app/recipes/${_id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

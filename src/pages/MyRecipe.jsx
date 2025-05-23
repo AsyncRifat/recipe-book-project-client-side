@@ -12,7 +12,9 @@ const MyRecipe = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:8800/recipes?createdBy=${user?.email}`)
+    fetch(
+      `https://recipe-book-server-steel.vercel.app/recipes?createdBy=${user?.email}`
+    )
       .then(res => res.json())
       .then(data => setMyRecipes(data));
   }, [user?.email]);
@@ -30,7 +32,7 @@ const MyRecipe = () => {
       confirmButtonText: 'Yes, delete it!',
     }).then(result => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:8800/recipes/${id}`, {
+        fetch(`https://recipe-book-server-steel.vercel.app/recipes/${id}`, {
           method: 'DELETE',
         })
           .then(res => res.json())
@@ -42,7 +44,7 @@ const MyRecipe = () => {
                 icon: 'success',
               });
               const remainingRecipe = myRecipes.filter(
-                recipe => recipe.id !== id
+                recipe => (recipe.id !== id)
               );
               setMyRecipes(remainingRecipe);
             }
