@@ -53,7 +53,7 @@ const UpdatedRecipe = () => {
           Swal.fire({
             position: 'top-end',
             icon: 'success',
-            title: 'Your coffee updated successfully',
+            title: 'Your Recipe updated successfully',
             showConfirmButton: false,
             timer: 1000,
           });

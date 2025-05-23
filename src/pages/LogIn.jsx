@@ -19,7 +19,7 @@ const LogIn = () => {
     googleSignUp()
       .then(result => {
         console.log(result.user);
-        navigate('/tt');
+        navigate('/home');
       })
       .catch(error => {
         console.log(error?.message);
@@ -38,7 +38,7 @@ const LogIn = () => {
     logInUser(email, password)
       .then(result => {
         console.log(result.user);
-        navigate('/tt');
+        navigate('/home');
       })
       .catch(error => {
         console.log(error.message);

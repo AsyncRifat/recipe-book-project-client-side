@@ -7,7 +7,7 @@ const RecipeData = ({ recipe }) => {
   const { photo, name, category, _id, ingredients } = recipe;
   return (
     <>
-      <div className="card bg-base-100 shadow-sm">
+      <div className="card bg-base-100 shadow-sm hover:shadow-xl hover:scale-105 transition duration-300 ease-in-out">
         <figure>
           <img
             src={photo}

@@ -1,18 +1,43 @@
-import React from 'react';
-import { useLoaderData } from 'react-router';
+import React, { useEffect, useState } from 'react';
 import RecipeData from '../components/RecipeData';
 
 const AllRecipe = () => {
-  const initialData = useLoaderData();
-  // console.log(initialData);
+
+  const [recipes, setRecipes] = useState([]);
+  const [filter, setFilter] = useState('All');
+
+  useEffect(() => {
+    fetch('http://localhost:8800/recipes')
+      .then(res => res.json())
+      .then(data => setRecipes(data));
+  }, []);
+
+  const filtered =
+    filter === 'All' ? recipes : recipes.filter(r => r.cuisineType === filter);
   return (
     <div>
-      <p>All Recipe : {initialData.length}</p>
+      <div className="p-5">
+        <div className="flex gap-3 mb-5">
+          {['All', 'Indian', 'Italian', 'Chinese'].map(cuisine => (
+            <button
+              key={cuisine}
+              onClick={() => setFilter(cuisine)}
+              className={`px-4 py-1 rounded-full border border-gray-300 ${
+                filter === cuisine
+                  ? 'bg-gray-600 text-white'
+                  : 'bg-white text-black'
+              }`}
+            >
+              {cuisine}
+            </button>
+          ))}
+        </div>
 
-      <div className='grid grid-cols-1 md:grid-cols-4 gap-5 mx-auto my-5'>
-        {initialData.map(recipe => (
-          <RecipeData key={recipe._id} recipe={recipe}></RecipeData>
-        ))}
+        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {filtered.map(recipe => (
+            <RecipeData key={recipe._id} recipe={recipe} />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -52,7 +52,7 @@ const AddRecipe = () => {
   };
 
   return (
-    <div className="px-2 md:px-24 py-3 md:py-7 bg-gray-50 my-10 rounded-sm">
+    <div className="px-2 md:px-24 py-3 md:py-2 bg-gray-50 my-5 rounded-sm">
       <div className="md:p-12 text-center space-y-2">
         <h1 className="text-6xl rancho">Add New Recipe</h1>
         <form onSubmit={handleAddCoffee}>

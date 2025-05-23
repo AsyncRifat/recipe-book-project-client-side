@@ -13,7 +13,6 @@ const Header = () => {
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
-        // alert('Log out successful');
         navigate('/authentication/login');
         Swal.fire({
           position: 'top-end',
@@ -42,7 +41,7 @@ const Header = () => {
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-1 shadow"
             >
               <li>
-                <NavLink to="/tt">Home</NavLink>
+                <NavLink to="/home">Home</NavLink>
               </li>
               <li>
                 <NavLink to="/">All Recipe</NavLink>
@@ -72,7 +71,7 @@ const Header = () => {
         <div className="navbar-center hidden lg:flex lg:items-center">
           <ul className="menu menu-horizontal px-1 gap-1 ">
             <li>
-              <NavLink to="/tt">Home</NavLink>
+              <NavLink to="/home">Home</NavLink>
             </li>
             <li>
               <NavLink to="/">All Recipe</NavLink>

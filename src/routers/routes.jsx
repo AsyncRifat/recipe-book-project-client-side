@@ -26,7 +26,9 @@ export const router = createBrowserRouter([
         Component: AllRecipe,
       },
       {
-        path: 'tt',
+        path: 'home',
+        HydrateFallback: Loading,
+        loader: () => fetch('http://localhost:8800/recipes?sort=likes&limit=6'),
         Component: Home,
       },
       {
