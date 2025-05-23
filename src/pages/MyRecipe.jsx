@@ -32,9 +32,12 @@ const MyRecipe = () => {
       confirmButtonText: 'Yes, delete it!',
     }).then(result => {
       if (result.isConfirmed) {
-        fetch(`https://recipe-book-server-steel.vercel.app/recipes/${id}`, {
-          method: 'DELETE',
-        })
+        fetch(
+          `https://recipe-book-server-steel.vercel.app/recipes/${id}`,
+          {
+            method: 'DELETE',
+          }
+        )
           .then(res => res.json())
           .then(data => {
             if (data.deletedCount) {
@@ -44,7 +47,7 @@ const MyRecipe = () => {
                 icon: 'success',
               });
               const remainingRecipe = myRecipes.filter(
-                recipe => (recipe.id !== id)
+                recipe => recipe._id !== id
               );
               setMyRecipes(remainingRecipe);
             }
