@@ -11,6 +11,7 @@ import PrivateRoute from '../providers/PrivateRoute';
 import ErrorPage from '../components/errorPage/ErrorPage';
 import Loading from '../components/loading/Loading';
 import RecipeDetails from '../components/RecipeDetails';
+import UpdatedRecipe from '../components/UpdatedRecipe';
 
 export const router = createBrowserRouter([
   {
@@ -52,6 +53,17 @@ export const router = createBrowserRouter([
         element: (
           <PrivateRoute>
             <RecipeDetails />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'updatedRecipe/:id',
+        HydrateFallback: Loading,
+        loader: ({ params }) =>
+          fetch(`http://localhost:8800/recipes/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <UpdatedRecipe />
           </PrivateRoute>
         ),
       },

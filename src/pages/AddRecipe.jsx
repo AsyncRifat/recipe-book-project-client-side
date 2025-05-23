@@ -159,11 +159,6 @@ const AddRecipe = () => {
             </fieldset>
           </div>
           <div className="px-2">
-            {/* <input
-              type="submit"
-              className="btn w-full rancho text-[#331A15] bg-green-400 text-2xl"
-              value=" Add Recipe"
-            /> */}
             <button
               type="submit"
               className="btn w-full rancho text-[#331A15] bg-green-400 text-2xl"

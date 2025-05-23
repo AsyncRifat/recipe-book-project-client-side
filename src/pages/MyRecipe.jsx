@@ -3,10 +3,12 @@ import { AuthContext } from '../providers/AuthContext';
 import { MdDeleteSweep } from 'react-icons/md';
 import { AiOutlineEdit } from 'react-icons/ai';
 import Swal from 'sweetalert2';
+import { useNavigate } from 'react-router';
 
 const MyRecipe = () => {
   const { user } = useContext(AuthContext);
   const [myRecipes, setMyRecipes] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetch(`http://localhost:8800/recipes?createdBy=${user?.email}`)
@@ -51,7 +53,9 @@ const MyRecipe = () => {
   };
   return (
     <div>
-      <p>My Recipe</p>
+      <h1 className="text-3xl font-semibold text-center mt-4 rancho text-amber-700">
+        My Recipe
+      </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mx-auto my-5 ">
         {myRecipes.map(recipe => (
           <div
@@ -98,7 +102,10 @@ const MyRecipe = () => {
                         <MdDeleteSweep size={24} className="text-red-600" />
                         <span className="font-medium">Delete</span>
                       </button>
-                      <button className="flex items-center border border-gray-300 rounded-2xl px-2 py-0">
+                      <button
+                        onClick={() => navigate(`/updatedRecipe/${recipe._id}`)}
+                        className="flex items-center border border-gray-300 rounded-2xl px-2 py-0"
+                      >
                         <AiOutlineEdit size={20} className="text-green-600" />
                         <span className="font-medium">Update</span>
                       </button>

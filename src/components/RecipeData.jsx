@@ -4,7 +4,7 @@ import { TbListDetails } from 'react-icons/tb';
 import { Link } from 'react-router';
 
 const RecipeData = ({ recipe }) => {
-  const { photo, name, _id, ingredients } = recipe;
+  const { photo, name, category, _id, ingredients } = recipe;
   return (
     <>
       <div className="card bg-base-100 shadow-sm">
@@ -16,8 +16,12 @@ const RecipeData = ({ recipe }) => {
           />
         </figure>
         <div className="card-body">
-          <h2 className="card-title">{name}</h2>
+          <div className="md:flex md:items-center gap-x-10">
+            <h2 className="card-title ">{name}</h2>
+            <p className="">{category}</p>
+          </div>
           <p>{ingredients}</p>
+
           <div className="flex items-center justify-end space-x-6 ">
             <Link
               to={`recipe/${_id}`}
