@@ -56,7 +56,7 @@ const Header = () => {
             </ul>
           </div>
           <div
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/tt')}
             className=" flex items-center cursor-pointer"
           >
             <img
