@@ -29,7 +29,6 @@ const MyRecipe = () => {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Yes, delete it!',
     }).then(result => {
-      console.log(result.isConfirmed);
       if (result.isConfirmed) {
         fetch(`http://localhost:8800/recipes/${id}`, {
           method: 'DELETE',
@@ -42,7 +41,6 @@ const MyRecipe = () => {
                 text: 'Your Recipe has been deleted.',
                 icon: 'success',
               });
-              console.log('after delete', data);
               const remainingRecipe = myRecipes.filter(
                 recipe => recipe.id !== id
               );

@@ -38,7 +38,6 @@ const UpdatedRecipe = () => {
     UpdatedRecipe.category = selectedCategory;
     UpdatedRecipe.likeCount = Number(UpdatedRecipe.likeCount);
 
-    console.log(UpdatedRecipe);
     // send Updated Coffee data to the db
     fetch(`http://localhost:8800/recipes/${_id}`, {
       method: 'PUT',
@@ -58,7 +57,6 @@ const UpdatedRecipe = () => {
             timer: 1000,
           });
           navigate('/my-recipe');
-          console.log('after update data', data);
         }
       });
   };

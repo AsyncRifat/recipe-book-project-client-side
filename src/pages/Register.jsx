@@ -37,12 +37,10 @@ const Register = () => {
       setErrorMessage('please fill up our conditions');
       return;
     }
-    console.log(name, email, password, terms, photo);
 
     createUser(email, password)
       .then(result => {
         const user = result.user;
-        console.log(user);
 
         // update
         updateUser({ displayName: name, photoURL: photo })
