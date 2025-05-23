@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../providers/AuthContext';
 
 const AddRecipe = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
+  const { user } = useContext(AuthContext);
 
   const categories = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Vegan'];
 
@@ -21,6 +23,8 @@ const AddRecipe = () => {
     const formData = new FormData(form);
     const newRecipe = Object.fromEntries(formData.entries());
     newRecipe.category = selectedCategory;
+    newRecipe.likeCount = Number(newRecipe.likeCount);
+    newRecipe.createdBy = user?.email;
 
     //  send recipe data to the db
     fetch('http://localhost:8800/recipes', {
@@ -115,9 +119,8 @@ const AddRecipe = () => {
                 <input
                   type="number"
                   name="likeCount"
-                  defaultValue="0"
+                  defaultValue={0}
                   className="input w-full"
-                  required
                 />
               </fieldset>
             </div>

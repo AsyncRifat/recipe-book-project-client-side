@@ -19,9 +19,6 @@ const RecipeData = ({ recipe }) => {
           <h2 className="card-title">{name}</h2>
           <p>{ingredients}</p>
           <div className="flex items-center justify-end space-x-6 ">
-            {/* <div className="">
-              <SlLike size={20} />
-            </div> */}
             <Link
               to={`recipe/${_id}`}
               className="flex items-center gap-1 border border-gray-300 px-2 py-0.5 rounded-2xl font-medium bg-gray-100"
