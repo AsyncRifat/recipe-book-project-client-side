@@ -4,6 +4,7 @@ import { MdDeleteSweep } from 'react-icons/md';
 import { AiOutlineEdit } from 'react-icons/ai';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
+import EmptyPage from '../components/empty/EmptyPage';
 
 const MyRecipe = () => {
   const { user } = useContext(AuthContext);
@@ -17,8 +18,6 @@ const MyRecipe = () => {
   }, [user?.email]);
 
   const handleDelete = id => {
-    console.log(id);
-
     Swal.fire({
       title: 'Are you sure?',
       text: "You won't be able to revert this!",
@@ -51,6 +50,7 @@ const MyRecipe = () => {
       }
     });
   };
+  if (myRecipes.length < 1) return <EmptyPage />;
   return (
     <div>
       <h1 className="text-3xl font-semibold text-center mt-4 rancho text-amber-700 dark:text-gray-50 ">

@@ -6,6 +6,7 @@ import { FaFire, FaHeart } from 'react-icons/fa';
 import { GrMandriva } from 'react-icons/gr';
 import { PiChefHatFill } from 'react-icons/pi';
 import { AuthContext } from '../providers/AuthContext';
+import { Fade, Slide } from 'react-awesome-reveal';
 
 const Home = () => {
   const navigate = useNavigate();
@@ -24,10 +25,13 @@ const Home = () => {
           height: '450px',
         }}
       >
-        <div className=" space-y-3 py-32 px-2 md:py-20 pl-20">
-          <h1 className="text-3xl md:text-5xl lg:text-5xl text-gray-300 ">
-            Discover & Share <br /> Your Favorite Recipes
-          </h1>
+        <div className=" space-y-3 py-32 px-2 md:py-20 pl-7 md:pl-20">
+          <Slide>
+            <h1 className="text-3xl md:text-5xl lg:text-5xl text-gray-300 ">
+              Discover & Share <br /> Your Favorite Recipes
+            </h1>
+          </Slide>
+
           <div>
             {user ? (
               <p className="md:text-2xl lg:text-2xl md:font-bold lg:font-bold text-amber-500 mt-7 ">
@@ -36,11 +40,16 @@ const Home = () => {
             ) : (
               <button
                 onClick={() => navigate('/authentication/register')}
-                className="flex items-center gap-x-2 px-5 py-3 bg-amber-600 rounded-xl mt-7 cursor-pointer hover:bg-gray-400 font-semibold"
+                className="flex items-center gap-x-2 px-5 py-3 bg-amber-600 rounded-xl mt-7 cursor-pointer hover:bg-green-500 font-semibold  text-white hover:text-black  shadow-md transition-all duration-300 ease-in-out hover:scale-125 hover:shadow-xl "
               >
                 Please Register <CiLocationArrow1 size={24} />
               </button>
             )}
+          </div>
+          <div className=" text-white font-medium text-xl mt-10">
+            <Fade delay={1e3} cascade damping={1e-1}>
+              Tasty. Social. Interactive.
+            </Fade>
           </div>
         </div>
       </div>

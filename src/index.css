@@ -17,6 +17,7 @@
 a.active {
   color: black;
   background-color: gray;
+  border-radius: 5px;
 }
 
 * {

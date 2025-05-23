@@ -22,9 +22,9 @@ const AllRecipe = () => {
             <button
               key={cuisine}
               onClick={() => setFilter(cuisine)}
-              className={`px-4 py-1 rounded-full border border-gray-300 dark:border-gray-700 ${
+              className={`px-4 py-1 rounded-full border border-gray-300 dark:border-gray-700 dark:text-white ${
                 filter === cuisine
-                  ? 'bg-gray-500 text-white'
+                  ? 'bg-gray-400 text-white'
                   : 'bg-white text-black dark:bg-gray-700'
               }`}
             >

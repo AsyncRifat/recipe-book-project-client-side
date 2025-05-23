@@ -138,6 +138,9 @@ const Header = () => {
                   setShowDetails(!showDetails);
                 }}
               />
+              <div className="absolute top-full left-1/2 transform -translate-x-1/2 mt-1 px-2 py-1 text-xs bg-gray-400 text-amber-700 rounded opacity-0 group-hover:opacity-100 transition-opacity z-10 whitespace-nowrap">
+                {user.displayName}
+              </div>
 
               {showDetails && (
                 <div className="absolute -right-4 mt-8  bg-gray-100 border border-gray-300 rounded z-20 p-4  flex flex-col items-center space-y-3">
@@ -175,7 +178,7 @@ const Header = () => {
                 Log In
               </Link>
               <Link
-                className="px-4 py-1.5 bg-green-400 rounded-md"
+                className="px-4 py-1.5 bg-green-400 rounded-md hidden sm:block"
                 to="/authentication/register"
               >
                 Register
