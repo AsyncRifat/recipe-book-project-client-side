@@ -26,12 +26,12 @@ const RecipeDetails = () => {
   };
   return (
     <>
-      <h1 className="text-center text-3xl font-semibold rancho text-amber-900 mt-5">
+      <h1 className="text-center text-3xl font-semibold rancho text-amber-900 dark:text-gray-50 mt-5 ">
         Recipe Details
       </h1>
-      <div className="w-full md:max-w-2xl lg:max-w-4xl md:p-4 bg-gray-50 text-gray-800 mx-auto my-3">
+      <div className="w-full md:max-w-2xl lg:max-w-4xl md:p-4 bg-gray-50 dark:bg-gray-800  dark:text-gray-50 mx-auto my-3 rounded-md">
         <h2 className="text-center font-bold mb-5">
-          <span className="bg-gray-300 px-2 py-0 rounded-2xl">{likes}</span>{' '}
+          <span className="bg-gray-300 dark:text-gray-950 px-2 py-0 rounded-2xl">{likes}</span>{' '}
           people interested in this recipe
         </h2>
         <div className="space-y-4">
@@ -45,17 +45,19 @@ const RecipeDetails = () => {
             <div className="lg:w-lg space-y-4">
               <div>
                 <h2 className="text-ls font-medium">Cuisine Type</h2>
-                <p className="leading-snug text-gray-600 text-sm">
+                <p className="leading-snug text-gray-600 dark:text-gray-200 text-sm">
                   {cuisineType}
                 </p>
               </div>
               <div>
                 <h2 className="text-ls font-medium">Category</h2>
-                <p className="leading-snug text-gray-600 text-sm">{category}</p>
+                <p className="leading-snug text-gray-600 dark:text-gray-200 text-sm">
+                  {category}
+                </p>
               </div>
               <div>
                 <h2 className="text-ls font-medium">Time for preparation</h2>
-                <p className="leading-snug text-gray-600 text-sm">
+                <p className="leading-snug text-gray-600 dark:text-gray-200 text-sm">
                   {preparationTime} <span className="font-medium">Minutes</span>
                 </p>
               </div>
@@ -67,11 +69,13 @@ const RecipeDetails = () => {
                       <button onClick={handleLike}>
                         <BiLike size={19} />
                       </button>
-                      <p className="leading-snug text-gray-600 ">{likes}</p>
+                      <p className="leading-snug text-gray-600 dark:text-gray-200 ">
+                        {likes}
+                      </p>
                     </div>
                   </div>
                 ) : (
-                  <p className="text-gray-500 italic">
+                  <p className="text-gray-500 dark:text-gray-200 italic">
                     You can't like your own recipe
                   </p>
                 )}
@@ -79,16 +83,18 @@ const RecipeDetails = () => {
             </div>
           </div>
           <div className="space-y-2 pl-0.5">
-            <h3 className="text-xl font-semibold text-amber-900">{name}</h3>
+            <h3 className="text-xl font-semibold text-amber-900 dark:text-gray-50">
+              {name}
+            </h3>
             <div className="mb-3">
               <h2 className="text-ls font-medium">Ingredients</h2>
-              <p className="leading-snug text-gray-600 text-sm">
+              <p className="leading-snug text-gray-600 dark:text-gray-200 text-sm">
                 {ingredients}
               </p>
             </div>
             <div>
               <h2 className="text-ls font-medium">Instructions</h2>
-              <p className="leading-snug text-gray-600 text-sm">
+              <p className="leading-snug text-gray-600 dark:text-gray-200 text-sm">
                 {instructions}
               </p>
             </div>

@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 const Footer = () => {
   return (
     <>
-      <footer className="px-1 md:px-4 pt-4 md:pt-8 pb-2 md:pb-4 bg-gray-100 text-gray-600">
+      <footer className="px-1 md:px-4 pt-4 md:pt-8 pb-2 md:pb-4 dark:bg-gray-800 bg-gray-100 text-gray-600">
         <div className="container flex flex-wrap items-center justify-center mx-auto space-y-4 sm:justify-between sm:space-y-0">
           <div className="flex flex-row pr-3 space-x-4 sm:space-x-8 gap-5">
             <div>
@@ -14,13 +14,15 @@ const Footer = () => {
                 alt="logo"
                 className="w-14 h-14 rounded-full bg-gray-200"
               />
-              <h3 className="text-xl rancho font-semibold text-amber-950">
+              <h3 className="text-xl rancho font-semibold text-amber-950 dark:text-gray-50">
                 RECIPE
               </h3>
             </div>
             <div>
-              <h3 className="text-lg font-semibold">Contact :</h3>
-              <ul className="font-light">
+              <h3 className="text-lg font-semibold dark:text-gray-50">
+                Contact :
+              </h3>
+              <ul className="font-light dark:text-gray-50">
                 <li>Email: ibrahim3rifat@gmail.com</li>
                 <li>Phone: +880 1234-567897</li>
               </ul>
@@ -31,18 +33,24 @@ const Footer = () => {
               <Link to={'https://www.linkedin.com/in/ibrahim-rifat/'}>
                 <CiLinkedin
                   size={30}
-                  className="bg-gray-300 rounded-full p-0.5"
+                  className="bg-gray-300 rounded-full p-0.5 dark:text-gray-950"
                 />
               </Link>
             </li>
             <li>
               <Link to={'https://www.facebook.com/IbrahimRifatOfficial'}>
-                <CiFacebook size={30} className="bg-gray-300 rounded-full" />
+                <CiFacebook
+                  size={30}
+                  className="bg-gray-300 rounded-full dark:text-gray-950"
+                />
               </Link>
             </li>
             <li>
               <Link to={'https://x.com/itsIbrahimRifat'}>
-                <CiTwitter size={30} className="bg-gray-300 rounded-full" />
+                <CiTwitter
+                  size={30}
+                  className="bg-gray-300 rounded-full dark:text-gray-950"
+                />
               </Link>
             </li>
           </ul>

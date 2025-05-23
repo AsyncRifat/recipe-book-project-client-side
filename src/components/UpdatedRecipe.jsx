@@ -64,7 +64,7 @@ const UpdatedRecipe = () => {
   };
   return (
     <>
-      <div className="px-2 md:px-24 py-3 md:py-7 bg-gray-50 my-10 rounded-sm">
+      <div className="px-2 md:px-24 py-3 md:py-7 bg-gray-50 dark:bg-gray-800 my-10 rounded-sm">
         <div className="md:p-12 text-center space-y-2">
           <h1 className="text-6xl rancho">Updated Recipe</h1>
           <form onSubmit={handleUpdateRecipe}>
@@ -74,7 +74,7 @@ const UpdatedRecipe = () => {
                 <input
                   type="text"
                   name="name"
-                  className="input w-full"
+                  className="input w-full dark:bg-gray-600"
                   placeholder="Enter Title"
                   defaultValue={name}
                   required
@@ -86,7 +86,7 @@ const UpdatedRecipe = () => {
                   id="cuisineType"
                   name="cuisineType"
                   defaultValue={cuisineType}
-                  className="w-full border border-gray-300 bg-white rounded-md px-2 py-3 focus:outline-none focus:ring focus:border-gray-300 "
+                  className="w-full border border-gray-300 bg-white rounded-md px-2 py-3 focus:outline-none focus:ring focus:border-gray-300 dark:bg-gray-600"
                   required
                 >
                   <option value="">Select a cuisine</option>
@@ -129,7 +129,7 @@ const UpdatedRecipe = () => {
                   <input
                     type="number"
                     name="preparationTime"
-                    className="input w-full"
+                    className="input w-full dark:bg-gray-600"
                     placeholder="Enter time in minutes"
                     defaultValue={preparationTime}
                     min="1"
@@ -142,7 +142,7 @@ const UpdatedRecipe = () => {
                     type="number"
                     name="likeCount"
                     defaultValue={likeCount}
-                    className="input w-full"
+                    className="input w-full dark:bg-gray-600"
                   />
                 </fieldset>
               </div>
@@ -151,7 +151,7 @@ const UpdatedRecipe = () => {
                 <label className="label">Ingredients</label>
                 <textarea
                   name="ingredients"
-                  className="textarea w-full"
+                  className="textarea w-full dark:bg-gray-600"
                   rows="3"
                   defaultValue={ingredients}
                   placeholder="Enter ingredients "
@@ -162,7 +162,7 @@ const UpdatedRecipe = () => {
                 <label className="label">Instructions</label>
                 <textarea
                   name="instructions"
-                  className="textarea w-full"
+                  className="textarea w-full dark:bg-gray-600"
                   rows="3"
                   defaultValue={instructions}
                   placeholder="Enter ingredients "
@@ -176,7 +176,7 @@ const UpdatedRecipe = () => {
                 <input
                   type="text"
                   name="photo"
-                  className="input w-full"
+                  className="input w-full dark:bg-gray-600"
                   placeholder="Enter photo URL"
                   defaultValue={photo}
                   required
@@ -186,7 +186,7 @@ const UpdatedRecipe = () => {
             <div className="px-2">
               <button
                 type="submit"
-                className="btn w-full rancho text-[#331A15] bg-green-400 text-2xl"
+                className="btn w-full rancho text-[#331A15] bg-green-400 dark:bg-cyan-600 text-2xl"
               >
                 Updated
               </button>

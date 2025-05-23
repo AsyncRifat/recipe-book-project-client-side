@@ -7,7 +7,7 @@ const RecipeData = ({ recipe }) => {
   const { photo, name, category, _id, ingredients } = recipe;
   return (
     <>
-      <div className="card bg-base-100 shadow-sm hover:shadow-xl hover:scale-105 transition duration-300 ease-in-out">
+      <div className="card dark:bg-gray-800 bg-base-100 shadow-sm hover:shadow-xl hover:scale-105 transition duration-300 ease-in-out">
         <figure>
           <img
             src={photo}
@@ -25,7 +25,7 @@ const RecipeData = ({ recipe }) => {
           <div className="flex items-center justify-end space-x-6 ">
             <Link
               to={`recipe/${_id}`}
-              className="flex items-center gap-1 border border-gray-300 px-2 py-0.5 rounded-2xl font-medium bg-gray-100"
+              className="flex items-center gap-1 border border-base-300 px-2 py-0.5 rounded-2xl font-medium bg-gray-100 dark:bg-gray-400 dark:text-gray-950"
             >
               <TbListDetails size={20} /> Details
             </Link>

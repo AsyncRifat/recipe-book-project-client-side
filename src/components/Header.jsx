@@ -1,13 +1,38 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { BsFillMenuButtonWideFill } from 'react-icons/bs';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../providers/AuthContext';
 import Swal from 'sweetalert2';
+import { CiDark, CiLight } from 'react-icons/ci';
 
 const Header = () => {
   const { user, signOutUser } = useContext(AuthContext);
   const navigate = useNavigate();
   const [showDetails, setShowDetails] = useState(false);
+
+  const [theme, setTheme] = useState('light');
+
+  useContext(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia(
+      '(prefers-color-scheme: dark)'
+    ).matches;
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else if (systemPrefersDark) {
+      setTheme('dark');
+    }
+  }, []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
 
   // logOut
   const handleSignOut = () => {
@@ -30,7 +55,7 @@ const Header = () => {
 
   return (
     <>
-      <div className="navbar bg-base-100 shadow-sm">
+      <div className="navbar bg-base-400 shadow-lg">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -55,7 +80,7 @@ const Header = () => {
             </ul>
           </div>
           <div
-            onClick={() => navigate('/tt')}
+            onClick={() => navigate('/home')}
             className=" flex items-center cursor-pointer"
           >
             <img
@@ -63,13 +88,13 @@ const Header = () => {
               alt=""
               className="w-14 h-14"
             />
-            <p className="text-2xl text-amber-950 rancho font-semibold">
+            <p className="text-2xl dark:text-gray-50 text-amber-800 rancho font-semibold">
               RECIPE
             </p>
           </div>
         </div>
         <div className="navbar-center hidden lg:flex lg:items-center">
-          <ul className="menu menu-horizontal px-1 gap-1 ">
+          <ul className="menu menu-horizontal px-1 gap-1 dark:text-gray-50 ">
             <li>
               <NavLink to="/home">Home</NavLink>
             </li>
@@ -85,12 +110,30 @@ const Header = () => {
           </ul>
         </div>
         <div className="navbar-end gap-4 md:mr-2">
+          <section>
+            <button
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'}`}
+              className=" p-2 rounded-full bg-gray-200 dark:bg-gray-900 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            >
+              {theme === 'dark' ? (
+                <span className="text-yellow-300 text-xl">
+                  <CiLight size={20} />
+                </span>
+              ) : (
+                <span className="text-gray-900 text-xl">
+                  <CiDark />
+                </span>
+              )}
+            </button>
+          </section>
+
           {user ? (
             <div className="relative group w-8 h-8 inline-block">
               <img
                 src={user.photoURL}
                 alt="Profile photo"
-                className="w-8 h-8 rounded-full border border-amber-700 cursor-pointer object-cover"
+                className="w-8 h-8 rounded-full border border-base-700 cursor-pointer object-cover"
                 onClick={() => {
                   setShowDetails(!showDetails);
                 }}
@@ -104,11 +147,11 @@ const Header = () => {
                     className="w-24 h-24 rounded-full border object-cover"
                   />
                   <div className="text-lg">
-                    <p>
-                      <span className="font-semibold">Name:</span>{' '}
+                    <p className="dark:text-gray-950">
+                      <span className=" font-semibold">Name:</span>{' '}
                       {user.displayName}
                     </p>
-                    <p>
+                    <p className="dark:text-gray-950">
                       {' '}
                       <span className="font-semibold">Email: </span>
                       {user.email}

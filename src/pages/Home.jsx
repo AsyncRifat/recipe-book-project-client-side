@@ -56,25 +56,25 @@ const Home = () => {
           {sixData.map(recipe => (
             <div
               key={recipe._id}
-              className=" p-4 rounded-lg shadow-md hover:shadow-xl transition"
+              className=" p-4 rounded-lg shadow-md hover:shadow-xl transition dark:bg-gray-800"
             >
               <img
                 src={recipe.photo}
                 alt={recipe.name}
                 className="w-full h-40 object-cover rounded-lg mb-4"
               />
-              <h3 className="text-xl font-bold">{recipe.name}</h3>
-              <p className="text-sm text-gray-600 mb-1">
+              <h3 className="text-xl font-bold ">{recipe.name}</h3>
+              <p className="text-sm text-gray-600 mb-1 dark:text-gray-50">
                 Cuisine: {recipe.cuisineType}
               </p>
-              <p className="flex gap-x-1.5 text-sm text-gray-600 mb-2">
-                <FaHeart size={19} className=" text-red-400 " />{' '}
+              <p className="flex gap-x-1.5 text-sm text-gray-600 mb-2 dark:text-gray-50">
+                <FaHeart size={19} className=" text-red-400  " />{' '}
                 {recipe.likeCount} Likes
               </p>
 
               <button
                 onClick={() => navigate(`/recipe/${recipe._id}`)}
-                className="text-sm text-white   hover:bg-orange-600 border border-gray-300 px-2 py-0.5 rounded-2xl font-medium bg-gray-500"
+                className="text-sm dark:text-white   hover:bg-orange-600 border border-gray-300 dark:border-gray-700 px-2 py-0.5 rounded-2xl font-medium bg-gray-200 text-gray-900 dark:bg-gray-700"
               >
                 View Details
               </button>
@@ -93,7 +93,7 @@ const Home = () => {
         <h2 className="flex items-center gap-x-2 text-3xl font-semibold mb-4">
           <PiChefHatFill className="text-yellow-500" /> About Us
         </h2>
-        <p className="text-gray-700 leading-relaxed">
+        <p className="text-gray-700 leading-relaxed dark:text-gray-50">
           Recipe Book is a vibrant community of food lovers sharing their
           favorite dishes from around the world. Whether you're looking for
           quick weeknight dinners or gourmet meals, you'll find it all here.
@@ -103,7 +103,7 @@ const Home = () => {
         <h2 className="flex items-center gap-x-2 text-3xl font-semibold mb-4">
           <GrMandriva className="text-yellow-500" /> Why Choose Recipe Book?
         </h2>
-        <ul className="list-disc pl-6 text-gray-700 space-y-2">
+        <ul className="list-disc pl-6 text-gray-700 space-y-2 dark:text-gray-50">
           <li>Curated collection of recipes from real users</li>
           <li>Easy to use and responsive interface</li>
           <li>Save favorites and create your own recipe list</li>

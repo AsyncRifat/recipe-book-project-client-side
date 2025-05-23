@@ -53,13 +53,13 @@ const MyRecipe = () => {
   };
   return (
     <div>
-      <h1 className="text-3xl font-semibold text-center mt-4 rancho text-amber-700">
+      <h1 className="text-3xl font-semibold text-center mt-4 rancho text-amber-700 dark:text-gray-50 ">
         My Recipe
       </h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mx-auto my-5 ">
         {myRecipes.map(recipe => (
           <div
-            className=" w-full md:max-w-2xl lg:max-w-4xl p-1 md:p-4 text-gray-800 mx-auto my-3 bg-gray-100 rounded-lg md:bg-gray-50"
+            className=" w-full md:max-w-2xl lg:max-w-4xl p-1 md:p-4 text-gray-800 mx-auto my-3 bg-gray-100 dark:bg-gray-800 rounded-lg md:bg-gray-50"
             key={recipe._id}
           >
             <div className="space-y-4">
@@ -72,60 +72,74 @@ const MyRecipe = () => {
 
                 <div className="lg:w-lg space-y-4">
                   <div>
-                    <h2 className="text-ls font-medium">Cuisine Type</h2>
-                    <p className="leading-snug text-gray-600 text-sm">
+                    <h2 className="text-ls font-medium dark:text-gray-50">
+                      Cuisine Type
+                    </h2>
+                    <p className="leading-snug text-gray-600 text-sm dark:text-gray-300">
                       {recipe.cuisineType}
                     </p>
                   </div>
                   <div>
-                    <h2 className="text-ls font-medium">Category</h2>
-                    <p className="leading-snug text-gray-600 text-sm">
+                    <h2 className="text-ls font-medium dark:text-gray-50">
+                      Category
+                    </h2>
+                    <p className="leading-snug text-gray-600 text-sm dark:text-gray-300">
                       {recipe.category}
                     </p>
                   </div>
                   <div>
-                    <h2 className="text-ls font-medium">
+                    <h2 className="text-ls font-medium dark:text-gray-50">
                       Time for preparation
                     </h2>
-                    <p className="leading-snug text-gray-600 text-sm">
+                    <p className="leading-snug text-gray-600 text-sm dark:text-gray-300">
                       {recipe.preparationTime}{' '}
                       <span className="font-medium">Minutes</span>
                     </p>
                   </div>
                   <div className="mt-3 md:mt-10">
-                    <h2 className="text-ls font-medium">Handle Your Recipe</h2>
+                    <h2 className="text-ls font-medium dark:text-gray-50">
+                      Handle Your Recipe
+                    </h2>
                     <div className="md:flex space-y-2 md:space-y-0  md:space-x-1 mt-1">
                       <button
                         onClick={() => handleDelete(recipe._id)}
                         className="flex items-center border border-gray-300 rounded-2xl px-2 py-0"
                       >
                         <MdDeleteSweep size={24} className="text-red-600" />
-                        <span className="font-medium">Delete</span>
+                        <span className="font-medium dark:text-gray-50">
+                          Delete
+                        </span>
                       </button>
                       <button
                         onClick={() => navigate(`/updatedRecipe/${recipe._id}`)}
                         className="flex items-center border border-gray-300 rounded-2xl px-2 py-0"
                       >
                         <AiOutlineEdit size={20} className="text-green-600" />
-                        <span className="font-medium">Update</span>
+                        <span className="font-medium dark:text-gray-50">
+                          Update
+                        </span>
                       </button>
                     </div>
                   </div>
                 </div>
               </div>
               <div className="space-y-2 pl-0.5">
-                <h3 className="text-xl font-semibold text-amber-900">
+                <h3 className="text-xl font-semibold text-amber-900 dark:text-gray-50">
                   {recipe.name}
                 </h3>
                 <div className="mb-3">
-                  <h2 className="text-ls font-medium">Ingredients</h2>
-                  <p className="leading-snug text-gray-600 text-sm">
+                  <h2 className="text-ls font-medium dark:text-gray-50">
+                    Ingredients
+                  </h2>
+                  <p className="leading-snug text-gray-600 text-sm dark:text-gray-300">
                     {recipe.ingredients}
                   </p>
                 </div>
                 <div>
-                  <h2 className="text-ls font-medium">Instructions</h2>
-                  <p className="leading-snug text-gray-600 text-sm">
+                  <h2 className="text-ls font-medium dark:text-gray-50">
+                    Instructions
+                  </h2>
+                  <p className="leading-snug text-gray-600 text-sm dark:text-gray-300">
                     {recipe.instructions}
                   </p>
                 </div>
